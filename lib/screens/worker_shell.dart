@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'role_selection_screen.dart';
 import 'worker_home_screen.dart';
+import 'worker_my_bids_screen.dart';
+import 'worker_active_projects_screen.dart';
 
 // ──────────────────────────────────────────────
 // Worker side – placeholder screens
@@ -19,8 +21,8 @@ class _WorkerShellState extends State<WorkerShell> {
 
   final List<Widget> _screens = const [
     WorkerHomeScreen(),
-    _WorkerBidsScreen(),
-    _WorkerJobsScreen(),
+    WorkerMyBidsScreen(),
+    WorkerActiveProjectsScreen(),
     _WorkerProfileScreen(),
   ];
 
@@ -57,54 +59,6 @@ class _WorkerShellState extends State<WorkerShell> {
           BottomNavigationBarItem(icon: Icon(Icons.work_outline), label: 'Jobs'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
-      ),
-    );
-  }
-}
-
-// ── Worker Bids ──
-class _WorkerBidsScreen extends StatelessWidget {
-  const _WorkerBidsScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        centerTitle: true,
-        title: const Text(
-          'My Bids',
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: Colors.black87),
-        ),
-      ),
-      body: Center(
-        child: Text('Your placed bids will appear here', style: TextStyle(color: Colors.grey.shade500)),
-      ),
-    );
-  }
-}
-
-// ── Worker Jobs ──
-class _WorkerJobsScreen extends StatelessWidget {
-  const _WorkerJobsScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        centerTitle: true,
-        title: const Text(
-          'Jobs',
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: Colors.black87),
-        ),
-      ),
-      body: Center(
-        child: Text('Your active jobs will appear here', style: TextStyle(color: Colors.grey.shade500)),
       ),
     );
   }
