@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 import 'worker_bid_detail_page.dart';
 
 // ──────────────────────────────────────────────
@@ -172,28 +173,26 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     final bids = _filtered;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.bg,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
         centerTitle: true,
-        title: const Text(
+        title: Text(
           'Open Projects',
           style: TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: context.onSurface,
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.notifications_outlined, color: Colors.black87),
+            icon: Icon(Icons.notifications_outlined, color: context.onSurface),
             onPressed: () {},
           ),
         ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(color: Colors.grey.shade200, height: 1),
+          child: Container(color: context.border, height: 1),
         ),
       ),
       body: Column(
@@ -205,10 +204,10 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               onChanged: (v) => setState(() => _searchQuery = v),
               decoration: InputDecoration(
                 hintText: 'Search projects by name, category...',
-                hintStyle: TextStyle(fontSize: 13, color: Colors.grey.shade500),
-                prefixIcon: Icon(Icons.search, color: Colors.grey.shade500),
+                hintStyle: TextStyle(fontSize: 13, color: context.tertiary),
+                prefixIcon: Icon(Icons.search, color: context.tertiary),
                 filled: true,
-                fillColor: Colors.grey.shade100,
+                fillColor: context.subtle,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
@@ -234,10 +233,10 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     decoration: BoxDecoration(
-                      color: selected ? Colors.black87 : Colors.white,
+                      color: selected ? context.onSurface : context.subtle,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: selected ? Colors.black87 : Colors.grey.shade300,
+                        color: selected ? context.onSurface : context.border,
                       ),
                     ),
                     alignment: Alignment.center,
@@ -246,7 +245,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: selected ? Colors.white : Colors.black87,
+                        color: selected ? context.bg : context.onSurface,
                       ),
                     ),
                   ),
@@ -266,12 +265,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
-                  color: Colors.grey.shade600,
+                  color: context.secondary,
                 ),
               ),
             ),
           ),
-          Divider(height: 1, color: Colors.grey.shade200),
+          Divider(height: 1, color: context.border),
 
           // Project list
           Expanded(
@@ -279,14 +278,14 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 ? Center(
                     child: Text(
                       'No open projects found',
-                      style: TextStyle(color: Colors.grey.shade500),
+                      style: TextStyle(color: context.tertiary),
                     ),
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     itemCount: bids.length,
                     separatorBuilder: (_, __) =>
-                        Divider(height: 1, color: Colors.grey.shade200),
+                        Divider(height: 1, color: context.border),
                     itemBuilder: (context, i) =>
                         _OpenBidTile(project: bids[i]),
                   ),
@@ -332,10 +331,10 @@ class _OpenBidTile extends StatelessWidget {
                   width: 56,
                   height: 56,
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade200,
+                    color: context.subtle,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(Icons.image_outlined, color: Colors.grey.shade400),
+                  child: Icon(Icons.image_outlined, color: context.tertiary),
                 ),
                 if (images > 0)
                   Positioned(
@@ -368,45 +367,45 @@ class _OpenBidTile extends StatelessWidget {
                       Expanded(
                         child: Text(
                           project['title'] as String,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                            color: context.onSurface,
                           ),
                         ),
                       ),
                       Text(
                         project['postedAgo'] as String,
-                        style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                        style: TextStyle(fontSize: 11, color: context.tertiary),
                       ),
                     ],
                   ),
                   const SizedBox(height: 3),
                   Text(
                     '${project['category']}  ·  ${project['clientName']}',
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                    style: TextStyle(fontSize: 12, color: context.secondary),
                   ),
                   const SizedBox(height: 6),
 
                   // Budget + deadline
                   Row(
                     children: [
-                      Icon(Icons.currency_rupee, size: 13, color: Colors.grey.shade700),
+                      Icon(Icons.currency_rupee, size: 13, color: context.secondary),
                       const SizedBox(width: 2),
                       Text(
                         _formatBudget(budget),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: Colors.black87,
+                          color: context.onSurface,
                         ),
                       ),
                       const SizedBox(width: 12),
-                      Icon(Icons.schedule, size: 13, color: Colors.grey.shade500),
+                      Icon(Icons.schedule, size: 13, color: context.tertiary),
                       const SizedBox(width: 3),
                       Text(
                         project['deadline'] as String,
-                        style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                        style: TextStyle(fontSize: 12, color: context.secondary),
                       ),
                     ],
                   ),
@@ -417,10 +416,10 @@ class _OpenBidTile extends StatelessWidget {
                     spacing: 6,
                     runSpacing: 4,
                     children: [
-                      _tag('$bids bid${bids == 1 ? '' : 's'}', bids == 0),
+                      _tag('$bids bid${bids == 1 ? '' : 's'}', bids == 0, context),
                       if (project['materialIncluded'] == true)
-                        _tag('Material included', false),
-                      if (siteVisit) _tag('Site visit', false),
+                        _tag('Material included', false, context),
+                      if (siteVisit) _tag('Site visit', false, context),
                     ],
                   ),
                 ],
@@ -429,7 +428,7 @@ class _OpenBidTile extends StatelessWidget {
 
             Padding(
               padding: const EdgeInsets.only(top: 4),
-              child: Icon(Icons.chevron_right, color: Colors.grey.shade400),
+              child: Icon(Icons.chevron_right, color: context.tertiary),
             ),
           ],
         ),
@@ -437,11 +436,11 @@ class _OpenBidTile extends StatelessWidget {
     );
   }
 
-  Widget _tag(String label, bool muted) {
+  Widget _tag(String label, bool muted, BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-        color: muted ? Colors.grey.shade100 : Colors.grey.shade200,
+        color: context.subtle,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
@@ -449,7 +448,7 @@ class _OpenBidTile extends StatelessWidget {
         style: TextStyle(
           fontSize: 10,
           fontWeight: FontWeight.w500,
-          color: muted ? Colors.grey.shade500 : Colors.grey.shade700,
+          color: muted ? context.tertiary : context.secondary,
         ),
       ),
     );

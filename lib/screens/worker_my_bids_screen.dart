@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 import 'worker_bid_status_page.dart';
 
 // ──────────────────────────────────────────────
@@ -125,46 +126,44 @@ class WorkerMyBidsScreen extends StatelessWidget {
     final rejected = dummyMyBids.where((b) => b['status'] == 'Rejected').toList();
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.bg,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
         centerTitle: true,
         title: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               'My Bids',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w600,
-                color: Colors.black87,
+                color: context.onSurface,
               ),
             ),
             const SizedBox(width: 8),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
               decoration: BoxDecoration(
-                color: Colors.grey.shade200,
+                color: context.subtle,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text(
                 '${dummyMyBids.length}',
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade700),
+                style: TextStyle(fontSize: 11, color: context.secondary),
               ),
             ),
           ],
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(color: Colors.grey.shade200, height: 1),
+          child: Container(color: context.border, height: 1),
         ),
       ),
       body: dummyMyBids.isEmpty
           ? Center(
               child: Text(
                 "You haven't placed any bids yet",
-                style: TextStyle(color: Colors.grey.shade500),
+                style: TextStyle(color: context.tertiary),
               ),
             )
           : ListView(
@@ -203,10 +202,10 @@ class _BidSection extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: Colors.black87,
+                  color: context.onSurface,
                 ),
               ),
               const SizedBox(width: 8),
@@ -215,7 +214,7 @@ class _BidSection extends StatelessWidget {
           ),
         ),
         ...bids.map((b) => _MyBidTile(bid: b)),
-        Divider(height: 1, color: Colors.grey.shade200),
+        Divider(height: 1, color: context.border),
       ],
     );
   }
@@ -254,12 +253,12 @@ class _MyBidTile extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
+                color: context.subtle,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
                 _statusIcon(status),
-                color: Colors.grey.shade600,
+                color: context.secondary,
                 size: 22,
               ),
             ),
@@ -272,16 +271,16 @@ class _MyBidTile extends StatelessWidget {
                 children: [
                   Text(
                     bid['title'] as String,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+                      color: context.onSurface,
                     ),
                   ),
                   const SizedBox(height: 3),
                   Text(
                     '${bid['category']}  ·  ${bid['clientName']}',
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                    style: TextStyle(fontSize: 12, color: context.secondary),
                   ),
                   const SizedBox(height: 6),
                   // My bid vs budget
@@ -289,34 +288,34 @@ class _MyBidTile extends StatelessWidget {
                     children: [
                       Text(
                         'Your bid: ₹${_format(myAmount)}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: Colors.black87,
+                          color: context.onSurface,
                         ),
                       ),
                       const SizedBox(width: 8),
                       Text(
                         '/ ₹${_format(clientBudget)}',
-                        style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                        style: TextStyle(fontSize: 12, color: context.tertiary),
                       ),
                     ],
                   ),
                   const SizedBox(height: 4),
                   Row(
                     children: [
-                      Icon(Icons.people_outline, size: 13, color: Colors.grey.shade500),
+                      Icon(Icons.people_outline, size: 13, color: context.tertiary),
                       const SizedBox(width: 4),
                       Text(
                         '$totalBids total bids',
-                        style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                        style: TextStyle(fontSize: 11, color: context.tertiary),
                       ),
                       const SizedBox(width: 10),
-                      Icon(Icons.schedule, size: 13, color: Colors.grey.shade500),
+                      Icon(Icons.schedule, size: 13, color: context.tertiary),
                       const SizedBox(width: 3),
                       Text(
                         bid['bidPlacedAgo'] as String,
-                        style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                        style: TextStyle(fontSize: 11, color: context.tertiary),
                       ),
                     ],
                   ),
@@ -324,7 +323,7 @@ class _MyBidTile extends StatelessWidget {
               ),
             ),
 
-            Icon(Icons.chevron_right, color: Colors.grey.shade400),
+            Icon(Icons.chevron_right, color: context.tertiary),
           ],
         ),
       ),
@@ -365,20 +364,20 @@ class _StatusChip extends StatelessWidget {
     final Color fg;
     switch (status) {
       case 'Pending':
-        bg = Colors.amber.shade50;
+        bg = context.isDark ? Colors.amber.shade900.withAlpha(80) : Colors.amber.shade50;
         fg = Colors.amber.shade800;
       case 'Shortlisted':
-        bg = Colors.blue.shade50;
+        bg = context.isDark ? Colors.blue.shade900.withAlpha(80) : Colors.blue.shade50;
         fg = Colors.blue.shade700;
       case 'Accepted':
-        bg = Colors.green.shade50;
+        bg = context.isDark ? Colors.green.shade900.withAlpha(80) : Colors.green.shade50;
         fg = Colors.green.shade700;
       case 'Rejected':
-        bg = Colors.red.shade50;
+        bg = context.isDark ? Colors.red.shade900.withAlpha(80) : Colors.red.shade50;
         fg = Colors.red.shade700;
       default:
-        bg = Colors.grey.shade100;
-        fg = Colors.grey.shade700;
+        bg = context.subtle;
+        fg = context.secondary;
     }
 
     return Container(

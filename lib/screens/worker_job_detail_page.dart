@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
+import 'chat_detail_screen.dart';
 
 // ──────────────────────────────────────────────
 // Worker Job Detail Page
@@ -85,28 +87,56 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
     final bidAmount = _job['bidAmount'] as int;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.bg,
 
       // ── AppBar ──
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.surface,
         surfaceTintColor: Colors.transparent,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
+          icon: Icon(Icons.arrow_back, color: context.onSurface),
           onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
-        title: const Text(
+        title: Text(
           'Job Details',
           style: TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            color: context.onSurface,
           ),
         ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.chat_bubble_outline, color: context.onSurface),
+            tooltip: 'Chat with client',
+            onPressed: () {
+              final clientName = _job['clientName'] as String;
+              final initials = clientName
+                  .split(' ')
+                  .map((w) => w.isNotEmpty ? w[0] : '')
+                  .take(2)
+                  .join();
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ChatDetailScreen(
+                    conversation: {
+                      'id': _job['id'] as String,
+                      'name': clientName,
+                      'initials': initials,
+                      'online': true,
+                      'category': _job['category'] as String,
+                    },
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(color: Colors.grey.shade200, height: 1),
+          child: Container(color: context.border, height: 1),
         ),
       ),
 
@@ -114,8 +144,8 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
       bottomNavigationBar: _allDone
           ? Container(
               decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border(top: BorderSide(color: Colors.grey.shade200)),
+                color: context.surface,
+                border: Border(top: BorderSide(color: context.border)),
               ),
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               child: FilledButton.icon(
@@ -147,7 +177,8 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
               width: double.infinity,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey.shade300),
+                color: context.surface,
+                border: Border.all(color: context.border),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -158,10 +189,10 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
                       Expanded(
                         child: Text(
                           _job['title'] as String,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
-                            color: Colors.black87,
+                            color: context.onSurface,
                           ),
                         ),
                       ),
@@ -171,7 +202,7 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
                   const SizedBox(height: 6),
                   Text(
                     '${_job['category']}  ·  ${_job['clientName']}',
-                    style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+                    style: TextStyle(fontSize: 13, color: context.secondary),
                   ),
                   const SizedBox(height: 10),
                   Row(
@@ -182,15 +213,15 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
                         children: [
                           Text(
                             'Bid Amount',
-                            style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                            style: TextStyle(fontSize: 11, color: context.secondary),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             '\u20B9${_format(bidAmount)}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
-                              color: Colors.black87,
+                              color: context.onSurface,
                             ),
                           ),
                         ],
@@ -202,15 +233,15 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
                         children: [
                           Text(
                             'Start Date',
-                            style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                            style: TextStyle(fontSize: 11, color: context.secondary),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             _job['startDate'] as String,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: Colors.black87,
+                              color: context.onSurface,
                             ),
                           ),
                         ],
@@ -225,12 +256,12 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
             // ─── Progress bar ───
             Row(
               children: [
-                const Text(
+                Text(
                   'Progress',
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Colors.black87,
+                    color: context.onSurface,
                   ),
                 ),
                 const Spacer(),
@@ -239,7 +270,7 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Colors.grey.shade600,
+                    color: context.secondary,
                   ),
                 ),
               ],
@@ -249,20 +280,20 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
               borderRadius: BorderRadius.circular(4),
               child: LinearProgressIndicator(
                 value: _totalSteps > 0 ? _doneCount / _totalSteps : 0,
-                backgroundColor: Colors.grey.shade200,
-                color: _allDone ? Colors.green.shade600 : Colors.black87,
+                backgroundColor: context.border,
+                color: _allDone ? Colors.green.shade600 : context.onSurface,
                 minHeight: 6,
               ),
             ),
             const SizedBox(height: 24),
 
             // ─── Timeline section ───
-            const Text(
+            Text(
               'Timeline',
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
-                color: Colors.black87,
+                color: context.onSurface,
               ),
             ),
             const SizedBox(height: 16),
@@ -304,7 +335,7 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
               height: 20,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: done ? Colors.black87 : Colors.grey.shade300,
+                color: done ? context.onSurface : context.border,
               ),
               child: done
                   ? const Icon(Icons.check, size: 12, color: Colors.white)
@@ -314,7 +345,7 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
               Container(
                 width: 2,
                 height: isNext ? 46 : 30,
-                color: done ? Colors.black87 : Colors.grey.shade300,
+                color: done ? context.onSurface : context.border,
               ),
           ],
         ),
@@ -331,7 +362,7 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: done ? FontWeight.w600 : FontWeight.w400,
-                    color: done ? Colors.black87 : Colors.grey.shade500,
+                    color: done ? context.onSurface : context.secondary,
                   ),
                 ),
                 if (isNext && onMarkDone != null) ...[
@@ -346,8 +377,8 @@ class _WorkerJobDetailPageState extends State<WorkerJobDetailPage> {
                         style: TextStyle(fontSize: 12),
                       ),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: Colors.black87,
-                        side: BorderSide(color: Colors.grey.shade400),
+                        foregroundColor: context.onSurface,
+                        side: BorderSide(color: context.border),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(6),
                         ),
@@ -378,17 +409,17 @@ class _StatusChip extends StatelessWidget {
     final Color fg;
     switch (status) {
       case 'In Progress':
-        bg = Colors.amber.shade50;
+        bg = context.isDark ? Colors.amber.shade900.withAlpha(80) : Colors.amber.shade50;
         fg = Colors.amber.shade800;
       case 'Starting Soon':
-        bg = Colors.blue.shade50;
+        bg = context.isDark ? Colors.blue.shade900.withAlpha(80) : Colors.blue.shade50;
         fg = Colors.blue.shade700;
       case 'Completed':
-        bg = Colors.green.shade50;
+        bg = context.isDark ? Colors.green.shade900.withAlpha(80) : Colors.green.shade50;
         fg = Colors.green.shade700;
       default:
-        bg = Colors.grey.shade100;
-        fg = Colors.grey.shade700;
+        bg = context.subtle;
+        fg = context.secondary;
     }
 
     return Container(

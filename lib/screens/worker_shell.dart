@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'role_selection_screen.dart';
+import '../theme.dart';
 import 'worker_home_screen.dart';
 import 'worker_my_bids_screen.dart';
 import 'worker_active_projects_screen.dart';
+import 'worker_profile_screen.dart';
 
 // ──────────────────────────────────────────────
 // Worker side – placeholder screens
@@ -23,7 +24,7 @@ class _WorkerShellState extends State<WorkerShell> {
     WorkerHomeScreen(),
     WorkerMyBidsScreen(),
     WorkerActiveProjectsScreen(),
-    _WorkerProfileScreen(),
+    WorkerProfileScreen(),
   ];
 
   @override
@@ -33,56 +34,19 @@ class _WorkerShellState extends State<WorkerShell> {
         index: _currentIndex,
         children: _screens,
       ),
-      floatingActionButton: FloatingActionButton.small(
-        heroTag: 'switchRole',
-        onPressed: () {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (_) => const RoleSelectionScreen()),
-          );
-        },
-        backgroundColor: Colors.grey.shade200,
-        elevation: 1,
-        tooltip: 'Switch to Client',
-        child: const Icon(Icons.swap_horiz, color: Colors.black87, size: 20),
-      ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) => setState(() => _currentIndex = index),
         type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: Colors.teal,
-        unselectedItemColor: Colors.grey,
+        backgroundColor: context.surface,
+        selectedItemColor: context.teal,
+        unselectedItemColor: context.tertiary,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.gavel), label: 'My Bids'),
           BottomNavigationBarItem(icon: Icon(Icons.work_outline), label: 'Jobs'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
-      ),
-    );
-  }
-}
-
-// ── Worker Profile ──
-class _WorkerProfileScreen extends StatelessWidget {
-  const _WorkerProfileScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        centerTitle: true,
-        title: const Text(
-          'Profile',
-          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: Colors.black87),
-        ),
-      ),
-      body: Center(
-        child: Text('Worker profile coming soon', style: TextStyle(color: Colors.grey.shade500)),
       ),
     );
   }
